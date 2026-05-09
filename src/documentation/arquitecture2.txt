@@ -1,0 +1,42 @@
+src/
+├── assets/              # Imágenes, logos y recursos estáticos globales.
+├── components/          # Componentes UI globales/genéricos (Botones, Inputs, Modales genéricos, Tablas base). No deben tener lógica de negocio.
+├── config/              # Configuraciones globales (Axios/fetch client, variables de entorno, constantes).
+├── context/ o store/    # Estado global de la app (Ej: Contexto de Autenticación, Estado del Sidebar, Zustand/Redux).
+├── hooks/               # Custom hooks globales (Ej: useTheme, useClickOutside).
+├── layout/              # Componentes de envoltura (AppSidebar.tsx, AppHeader.tsx). *Aquí modificarás el menú para agregar tus módulos.*
+├── utils/ o lib/        # Funciones utilitarias globales (Formateo de moneda, manejo de fechas, etc.)
+├── types/               # Tipos e interfaces TypeScript que se comparten en toda la app.
+│
+├── modules/             # 🌟 EL CORAZÓN DE TU APP (Tus Módulos de Negocio)
+│   │
+│   ├── inventario/      # MÓDULO 1: Inventario
+│   │   ├── components/  # Componentes exclusivos de inventario (Ej: ProductForm, ProductListTable)
+│   │   ├── hooks/       # Hooks de negocio (Ej: useProducts, useInventoryMutations)
+│   │   ├── services/    # Peticiones a tu backend (Ej: inventory.api.ts)
+│   │   ├── types/       # Interfaces específicas (Ej: Product, Category, StockItem)
+│   │   └── views/       # Las páginas/vistas reales (Ej: ListaProductos, DetalleProducto)
+│   │
+│   ├── cajas/           # MÓDULO 2: Cajas
+│   │   ├── components/  # Ej: PosTerminal, TicketImpresion
+│   │   ├── hooks/
+│   │   ├── services/
+│   │   └── views/       # Ej: VistaDeCaja, HistorialCierres
+│   │
+│   ├── agentes/         # MÓDULO 3: Agentes/Vendedores
+│   │   ├── components/
+│   │   └── views/
+│   │
+│   ├── compras/         # MÓDULO 4: Compras (Proveedores, etc.)
+│   │   ├── components/
+│   │   └── views/
+│   │
+│   └── usuarios/        # MÓDULO 5: Administración de Usuarios y Roles
+│       ├── components/
+│       └── views/       # Ej: ListaUsuarios, RolesyPermisos
+│
+├── router/              # 🚦 Configuración de Rutas (React Router)
+│   └── index.tsx        # Aquí importas las vistas de tus 'modules/' y armas el árbol de rutas.
+│
+├── App.tsx
+└── main.tsx
