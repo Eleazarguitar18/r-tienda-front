@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { ChevronLeftIcon, EyeCloseIcon, EyeIcon } from "../../icons";
+import { EyeCloseIcon, EyeIcon } from "../../icons";
 import Label from "../form/Label";
 import Input from "../form/input/InputField";
 import Checkbox from "../form/input/Checkbox";
@@ -32,7 +32,7 @@ export default function SignInForm() {
       // Navega al dashboard principal
       navigate("/");
     } catch (err: any) {
-      setError(err.message || 'Credenciales inválidas, intenta de nuevo.');
+      setError(err.message || "Credenciales inválidas, intenta de nuevo.");
     } finally {
       setLoading(false);
     }
@@ -69,7 +69,8 @@ export default function SignInForm() {
                 )}
                 <div>
                   <Label>
-                    Correo electrónico <span className="text-error-500">*</span>{" "}
+                    Correo electrónico{" "}
+                    <span className="text-error-500">*</span>{" "}
                   </Label>
                   <Input
                     type="email"
@@ -119,7 +120,7 @@ export default function SignInForm() {
                 </div>
                 <div>
                   <Button className="w-full" size="sm" disabled={loading}>
-                    {loading ? 'Iniciando sesión...' : 'Iniciar sesión'}
+                    {loading ? "Iniciando sesión..." : "Iniciar sesión"}
                   </Button>
                 </div>
               </div>
